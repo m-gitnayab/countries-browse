@@ -16,12 +16,19 @@
   align-items: center;
   gap: 64px;
   margin-top: 64px;
+  min-width: 0;
 }
 
 .country-details img {
   width: 40%;
+  flex: 0 1 40%;
   border: 1px solid #ddd;
   border-radius: 26px;
+}
+
+.details-text-container {
+  flex: 1;
+  min-width: 0;
 }
 
 .details-text {
@@ -35,6 +42,7 @@
 
 .details-text p {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .border-countries {
@@ -78,6 +86,7 @@
 
   .country-details img {
     width: 100%;
+    flex-basis: auto;
     max-width: 400px;
   }
 }

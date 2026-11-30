@@ -3,23 +3,43 @@ import countriesData from "../countriesData";
 import CountryCard from "./CountryCard";
 import CountriesListSkeleton from "./CountriesListSkeleton";
 
+let countriesRequest;
+
 export default function CountriesList({ searchTerm }) {
   const [allCountries, setAllCountries] = useState([]);
 
   useEffect(() => {
-    fetch("https://api.restcountries.com/countries/v5", {
-      headers: {
-        Authorization: `Bearer ${process.env.API_KEY}`,
-      },
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        setAllCountries(data.data.objects);
-        console.log(data);
+    let isMounted = true;
+
+    if (!countriesRequest) {
+      countriesRequest = fetch("https://api.restcountries.com/countries/v5", {
+        headers: {
+          Authorization: `Bearer ${process.env.API_KEY}`,
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => data.data.objects)
+        .catch((error) => {
+          countriesRequest = null;
+          throw error;
+        });
+    }
+
+    countriesRequest
+      .then((countries) => {
+        if (isMounted) {
+          setAllCountries(countries);
+        }
       })
       .catch((error) => {
-        console.error("Error fetching countries data:", error);
+        if (isMounted) {
+          console.error("Error fetching countries data:", error);
+        }
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   return (

@@ -110,9 +110,9 @@ export default function CountryDetail() {
       <>
         <main className={`${isDark ? "dark" : ""}`}>
           <div className="country-details-container">
-            <span className="back-button" onClick={() => history.back()}>
+            <Link className="back-button" to="/">
               <i className="fa-solid fa-arrow-left"></i>&nbsp; Back
-            </span>
+            </Link>
             <h1>Country not found</h1>
           </div>
         </main>
@@ -124,9 +124,9 @@ export default function CountryDetail() {
     <>
       <main className={`${isDark ? "dark" : ""}`}>
         <div className="country-details-container">
-          <span className="back-button" onClick={() => history.back()}>
+          <Link className="back-button" to="/">
             <i className="fa-solid fa-arrow-left"></i>&nbsp; Back
-          </span>
+          </Link>
 
           {!countryData ? (
             <CountryDetailSkeleton />
